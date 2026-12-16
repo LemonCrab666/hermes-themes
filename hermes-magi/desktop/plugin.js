@@ -28,7 +28,7 @@
 
 import { PALETTE_AREA, THEMES_AREA } from '@hermes/plugin-sdk'
 
-const PLUGIN = { id: 'magi-hud', name: 'MAGI Tactical HUD' }
+const PLUGIN = { id: 'magi-hud', name: 'MAGI 战术 HUD' }
 const NAME = 'magi-hud'
 
 // Matches the base theme or any accent retint (`magi-hud-accent-<hex>`).
@@ -408,7 +408,7 @@ function createStage(initialState) {
     bracketFlash = 1
     typingEnergy = Math.min(1, typingEnergy + 0.35)
     targetSync = Math.min(MAGI.maxSync, Math.max(targetSync, 78.4))
-    showBanner('AT-FIELD DEPLOYED', 1.35)
+    showBanner('AT 力场已展开', 1.35)
     present()
     ensureLoop()
   }
@@ -435,7 +435,7 @@ function createStage(initialState) {
       life: 0.78,
       color: 'amber'
     })
-    showBanner('SYNC CALIBRATED', 1.55)
+    showBanner('同步率已校准', 1.55)
     present()
     ensureLoop()
   }
@@ -453,7 +453,7 @@ function createStage(initialState) {
       life: 1.15,
       color: 'crimson'
     })
-    showBanner('EMERGENCY // RED ALERT', 2.2)
+    showBanner('紧急状态 // 红色警报', 2.2)
     present()
     ensureLoop()
   }
@@ -908,7 +908,7 @@ function createStage(initialState) {
       bg.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
       bg.fillStyle = ink.crimson
       bg.textAlign = 'center'
-      bg.fillText('▲ EMERGENCY // PATTERN BLUE // RED ALERT ▲', cx, Math.max(30, cy - r * 1.24))
+      bg.fillText('▲ 紧急状态 // 蓝色模式 // 红色警报 ▲', cx, Math.max(30, cy - r * 1.24))
       bg.restore()
     }
 
@@ -1077,8 +1077,8 @@ function createStage(initialState) {
 
     // 2. Corner Console Switches (Left: CALIBRATE, Right: ALERT)
     if (lay.showSw) {
-      paintSwitch(lay.cal, 'CAL', ink.cyan, isCal, '●')
-      paintSwitch(lay.alt, 'ALT', ink.crimson, isAlert, '▲')
+      paintSwitch(lay.cal, '校准', ink.cyan, isCal, '●')
+      paintSwitch(lay.alt, '警报', ink.crimson, isAlert, '▲')
     }
 
     // 3. Central Live Typing SYNC RATIO Meter + Animated Harmonic Waveform Bars
@@ -1098,7 +1098,7 @@ function createStage(initialState) {
     fg.stroke()
 
     // SYNC RATIO numeric readout
-    const ratioText = `SYNC RATIO ${syncRatio.toFixed(1)}%`
+    const ratioText = `同步率 ${syncRatio.toFixed(1)}%`
     fg.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
     fg.fillStyle = accent
     fg.textAlign = 'center'
@@ -1465,8 +1465,8 @@ ${T} ${COMPOSER} {
 
 const THEME = {
   name: NAME,
-  label: 'MAGI Tactical HUD',
-  description: 'Obsidian NERV Command and MAGI Lab Blueprint surfaces with an animated hexagonal sync grid, MAGI triad rings, live typing SYNC RATIO waveform console, and AT-Field shockwaves.',
+  label: 'MAGI 战术 HUD',
+  description: '黑曜 NERV 指挥模式与 MAGI 实验室蓝图模式：动态六边形同步网格、MAGI 三贤拓扑环、实时打字同步率波形控制台与 AT 力场冲击波。',
   // Light: MAGI Lab Blueprint — crisp white-slate engineering terminal, cobalt & warning vermilion
   colors: {
     background: '#f4f7fa',
@@ -1589,9 +1589,9 @@ export default {
       area: PALETTE_AREA,
       data: {
         id: `${NAME}.animate`,
-        label: 'MAGI HUD: Toggle animation',
+        label: 'MAGI HUD：切换动画',
         keywords: ['magi', 'nerv', 'hud', 'tactical', 'hex', 'animation', 'evangelion'],
-        detail: () => (state.animate ? 'On' : 'Off'),
+        detail: () => (state.animate ? '开' : '关'),
         detailVariant: 'state',
         run: () => {
           state.animate = !state.animate
@@ -1606,9 +1606,9 @@ export default {
       area: PALETTE_AREA,
       data: {
         id: `${NAME}.hud`,
-        label: 'MAGI HUD: Toggle Tactical HUD',
+        label: 'MAGI HUD：切换战术 HUD',
         keywords: ['magi', 'nerv', 'hud', 'sync', 'ratio', 'console', 'composer'],
-        detail: () => (state.hud ? 'On' : 'Off'),
+        detail: () => (state.hud ? '开' : '关'),
         detailVariant: 'state',
         run: () => {
           state.hud = !state.hud
@@ -1623,7 +1623,7 @@ export default {
       area: PALETTE_AREA,
       data: {
         id: `${NAME}.atfield`,
-        label: 'MAGI HUD: Trigger AT-Field',
+        label: 'MAGI HUD：触发 AT 力场',
         keywords: ['magi', 'at-field', 'atfield', 'hex', 'shockwave', 'nerv', 'shield'],
         run: () => world.triggerAtField()
       }
@@ -1634,7 +1634,7 @@ export default {
       area: PALETTE_AREA,
       data: {
         id: `${NAME}.alert`,
-        label: 'MAGI HUD: Emergency Red Alert',
+        label: 'MAGI HUD：紧急红色警报',
         keywords: ['magi', 'emergency', 'red alert', 'alert', 'hazard', 'nerv', 'crimson'],
         run: () => world.triggerRedAlert()
       }
